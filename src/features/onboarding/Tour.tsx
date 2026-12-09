@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import "./tour.css";
 const steps = [
@@ -24,55 +23,49 @@ const steps = [
     body: "Select the Open findings card to open the impact explorer with unresolved findings already selected. From there, open a participant to review the details.",
   },
 ];
-function Tour() {
+export function Tour() {
   const [step, setStep] = useState(0);
   const [open, setOpen] = useState(
     () => localStorage.getItem("triallens-tour-complete") !== "true",
   );
-  const [ready, setReady] = useState(false);
-  const [, retryAnchor] = useState(0);
   const [position, setPosition] = useState({ top: 24, left: 270, arrow: 28 });
   const cardRef = useRef(null);
   useEffect(() => {
-    if (!open) {
-      setReady(false);
-      return;
-    }
-    const anchor =
-      step < 3
-        ? document.querySelector(`aside nav button:nth-child(${step + 1})`)
-        : document.querySelector(".metric-grid .metric:first-child");
-    const target = anchor as HTMLElement | null;
-    const card = cardRef.current as HTMLDivElement | null;
-    if (!target) {
-      setReady(false);
-      const timer = window.setTimeout(() => retryAnchor((value) => value + 1), 50);
-      return () => window.clearTimeout(timer);
-    }
-    if (!card) {
-      setReady(true);
-      return;
-    }
-    const rect = target.getBoundingClientRect();
-    const box = card.getBoundingClientRect();
-    const top = Math.max(
-      12,
-      Math.min(
-        window.innerHeight - box.height - 12,
-        rect.top + rect.height / 2 - box.height / 2,
-      ),
-    );
-    setPosition({
-      left: Math.min(window.innerWidth - box.width - 18, rect.right + 18),
-      top,
-      arrow: Math.max(
-        18,
-        Math.min(box.height - 28, rect.top + rect.height / 2 - top - 9),
-      ),
-    });
-    setReady(true);
-  }, [open, step, retryAnchor]);
-  if (!open || !ready) return null;
+    if (!open) return;
+    const updatePosition = () => {
+      const anchor =
+        step < 3
+          ? document.querySelector(`aside nav button:nth-child(${step + 1})`)
+          : document.querySelector(".metric-grid .metric:first-child");
+      const target = anchor as HTMLElement | null;
+      const card = cardRef.current as HTMLDivElement | null;
+      if (!target || !card) return;
+      const rect = target.getBoundingClientRect();
+      const box = card.getBoundingClientRect();
+      const top = Math.max(
+        12,
+        Math.min(
+          window.innerHeight - box.height - 12,
+          rect.top + rect.height / 2 - box.height / 2,
+        ),
+      );
+      setPosition({
+        left: Math.max(76, Math.min(window.innerWidth - box.width - 18, rect.right + 18)),
+        top,
+        arrow: Math.max(
+          18,
+          Math.min(box.height - 28, rect.top + rect.height / 2 - top - 9),
+        ),
+      });
+    };
+    const frame = window.requestAnimationFrame(updatePosition);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [open, step]);
+  if (!open) return null;
   const current = steps[step];
   const finish = () => {
     localStorage.setItem("triallens-tour-complete", "true");
@@ -96,6 +89,11 @@ function Tour() {
         }
         className={`tour-card step-${step}`}
       >
+        <span
+          className="tour-arrow"
+          aria-hidden="true"
+          style={{ top: `${position.arrow}px` }}
+        />
         <button className="tour-close" onClick={finish} aria-label="Skip guide">
           <X size={17} />
         </button>
@@ -126,4 +124,3 @@ function Tour() {
     </div>
   );
 }
-createRoot(document.getElementById("tour-root")!).render(<Tour />);

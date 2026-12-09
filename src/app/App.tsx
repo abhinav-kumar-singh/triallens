@@ -5,6 +5,7 @@ import { allFindings, participants } from "../clinical-domain/domain";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { ProtocolPage } from "../features/protocol/ProtocolPage";
 import { ImpactPage } from "../features/impact/ImpactPage";
+import { Tour } from "../features/onboarding/Tour";
 import {
   ErrorScreen,
   LoadingScreen,
@@ -135,6 +136,7 @@ export function App({ initialDataState = "loading" }: { initialDataState?: "load
           />
         )}
       </main>
+      <Tour />
     </div>
   );
 }

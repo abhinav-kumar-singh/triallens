@@ -14,12 +14,13 @@
     position: fixed;
     color: var(--color-ink);
 }
-.tour-card:before {
-    content: "";
+.tour-arrow {
     position: absolute;
-    left: -9px;
-    top: var(--tour-arrow-top, 28px);
-    border-width: 9px 9px 9px 0;
+    z-index: 2;
+    left: -12px;
+    width: 0;
+    height: 0;
+    border-width: 12px 12px 12px 0;
     border-style: solid;
     border-color: transparent var(--color-white) transparent transparent;
 }
@@ -92,8 +93,5 @@
         width: min(365px, calc(100vw - 90px));
         max-height: calc(100vh - 24px);
         overflow-y: auto;
-    }
-    .tour-card:before {
-        display: none;
     }
 }
