@@ -1,0 +1,102 @@
+.tour-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(15, 31, 25, 0.38);
+    padding: 0;
+}
+.tour-card {
+    width: min(365px, calc(100vw - 285px));
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 24px 24px 20px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    position: fixed;
+    color: var(--color-ink);
+}
+.tour-card:before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: var(--tour-arrow-top, 28px);
+    border-width: 9px 9px 9px 0;
+    border-style: solid;
+    border-color: transparent var(--color-white) transparent transparent;
+}
+.tour-close {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    color: var(--color-text-muted);
+    padding: 4px;
+}
+.tour-progress {
+    height: 4px;
+    background: var(--c-e7eee2);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 0 28px 24px 0;
+}
+.tour-progress span {
+    height: 100%;
+    display: block;
+    background: var(--color-green);
+    transition: width 0.2s ease;
+}
+.tour-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--c-76965c);
+    font-weight: 800;
+}
+.tour-card h2 {
+    font-size: 22px;
+    margin: 12px 0 9px;
+    letter-spacing: -0.04em;
+}
+.tour-card p {
+    color: var(--c-68786e);
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 0 0 22px;
+}
+.tour-footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+.tour-skip {
+    font-size: 11px;
+    color: var(--c-8a978f);
+}
+.tour-count {
+    font: 11px "DM Mono";
+    color: var(--color-text-soft);
+    margin-left: auto;
+}
+.tour-next {
+    background: var(--color-ink-strong);
+    color: var(--color-white);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+@media (max-width: 700px) {
+    .tour-backdrop {
+        display: grid;
+        place-items: center;
+        padding: 20px;
+    }
+    .tour-card {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: min(430px, 100%);
+    }
+    .tour-card:before {
+        display: none;
+    }
+}
