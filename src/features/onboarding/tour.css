@@ -86,15 +86,12 @@
 }
 @media (max-width: 700px) {
     .tour-backdrop {
-        display: grid;
-        place-items: center;
-        padding: 20px;
+        display: block;
     }
     .tour-card {
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
-        width: min(430px, 100%);
+        width: min(365px, calc(100vw - 90px));
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
     }
     .tour-card:before {
         display: none;
